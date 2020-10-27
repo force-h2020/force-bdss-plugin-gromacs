@@ -33,6 +33,9 @@ class SimulationDataSourceModel(BaseDataSourceModel):
     #: Total number of fragments in simulation
     size = Int(1000)
 
+    #: Number of time steps in the production simulation
+    n_steps = Int(1000)
+
     #: Whether or not to overwrite existing simulation data
     ow_data = Bool(False)
 
@@ -65,6 +68,7 @@ class SimulationDataSourceModel(BaseDataSourceModel):
         Item('name'),
         Item('output_directory'),
         Item("size"),
+        Item("n_steps"),
         Item('mpi_run'),
         Item("n_proc", visible_when='mpi_run'),
         Item('martini_parameters'),
