@@ -90,7 +90,7 @@ class SimulationDataSourceModel(BaseDataSourceModel):
                 Item('output_directory'),
                 label='Output'
             ),
-            label='Files and Directories'
+            label='Input / Output Files'
         )
     )
 
