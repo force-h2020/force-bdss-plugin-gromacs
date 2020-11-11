@@ -42,6 +42,9 @@ BDSS objects to be visible by both ``force-bdss`` and ``force-wfmanager`` applic
 Documentation
 -------------
 
-To build the Sphinx documentation in the ``doc/build`` directory run::
+Full documentation is being hosted at the `FORCE GROMACS ReadTheDocs page <https://force-gromacs.readthedocs.io>`_.
+
+Alternatively, to build the documentation locally in the ``doc/build`` directory, run::
 
     python -m ci docs
+
