@@ -9,6 +9,10 @@ FORCE BDSS GROMACS Plugin
    :target: http://codecov.io/github/force-h2020/force-bdss-plugin-gromacs?branch=master
    :alt: Coverage status
 
+.. image:: https://readthedocs.org/projects/force-gromacs/badge/?version=latest
+   :target: https://force-gromacs.readthedocs.io/en/latest/?badge=latest
+   :alt: Documentation Status
+
 This repository contains the implementation of a plugin for the Business Decision Support System (BDSS), contributing
 the `GROMACS <http://www.gromacs.org>`_ Molecular Dynamics package.
 It is implemented under the Formulations and Computational Engineering (FORCE) project within Horizon 2020
