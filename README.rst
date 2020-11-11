@@ -10,7 +10,7 @@ FORCE BDSS GROMACS Plugin
    :alt: Coverage status
 
 .. image:: https://readthedocs.org/projects/force-gromacs/badge/?version=latest
-   :target: https://force-gromacs.readthedocs.io/en/latest/?badge=latest
+   :target: https://force-tutorial.readthedocs.io/projects/force-bdss-gromacs-plugin/en/latest/?badge=latest
    :alt: Documentation Status
 
 This repository contains the implementation of a plugin for the Business Decision Support System (BDSS), contributing
@@ -46,7 +46,7 @@ BDSS objects to be visible by both ``force-bdss`` and ``force-wfmanager`` applic
 Documentation
 -------------
 
-Full documentation is being hosted at the `FORCE GROMACS ReadTheDocs page <https://force-gromacs.readthedocs.io>`_.
+Full documentation is being hosted at the `FORCE GROMACS ReadTheDocs page <https://force-tutorial.readthedocs.io/projects/force-bdss-gromacs-plugin>`_.
 
 Alternatively, to build the documentation locally in the ``doc/build`` directory, run::
 
