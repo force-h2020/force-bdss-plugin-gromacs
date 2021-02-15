@@ -41,3 +41,10 @@ class GromacsPlugin(BaseExtensionPlugin):
             MoleculeFactory,
             HPCWriterFactory
         ]
+
+    def get_data_views(self):
+        # This import is only needed if data views are ever requested
+        from force_gromacs.ui.md_traj_view import MDTrajView
+        return [
+            MDTrajView
+        ]

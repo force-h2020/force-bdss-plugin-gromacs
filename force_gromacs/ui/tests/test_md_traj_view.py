@@ -8,7 +8,7 @@ import numpy as np
 from mayavi.tools.mlab_scene_model import MlabSceneModel
 
 from force_wfmanager.model.analysis_model import AnalysisModel
-from force_gromacs.ui.md_traj_viewer import MDTrajView
+from force_gromacs.ui.md_traj_view import MDTrajView
 
 
 class TestMDTrajView(TestCase):
@@ -19,13 +19,12 @@ class TestMDTrajView(TestCase):
     def setUp(self):
         self.traj = np.array([
             [[2.741, 7.518, 3.306], [3.075, 7.604, 3.104],
-             [3.410, 7.690, 2.901], [3.744, 7.775, 2.699],
-             [2.516, 0.583, 1.985], [2.551, 0.953, 2.135],
-             [2.586, 1.322, 2.285], [2.621, 1.691, 2.435],
-             [6.715, 2.014, 3.789], [6.999, 1.741, 3.721],
-             [7.283, 1.467, 3.654], [7.567, 1.194, 3.587]]])
-        self.dim = np.array([10, 10, 10])
-        self.color = np.array([1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3])
+             [3.410, 7.690, 2.901], [3.744, 7.775, 2.699]],
+            [[2.541, 7.518, 3.306], [3.475, 7.604, 3.104],
+             [3.310, 7.690, 2.901], [3.344, 7.775, 2.699]]
+        ])
+        self.dimensions = np.array([[10, 10, 10], [10, 10, 10]])
+        self.colors = np.array([[1, 1, 1, 1], [1, 2, 3, 4]])
         self.analysis_model = AnalysisModel(
             header=['parameter_1', 'parameter_2',
                     'kpi_1'],
@@ -37,10 +36,17 @@ class TestMDTrajView(TestCase):
                 {
                     'md_traj': {
                         'traj': self.traj,
-                        'dim': self.dim,
-                        'color': self.color
+                        'dimensions': self.dimensions,
+                        'colors': self.colors
                     },
-                }, {}, {}, {}
+                },
+                {
+                    'md_traj': {
+                        'traj': self.traj,
+                        'dimensions': self.dimensions,
+                        'colors': []
+                    },
+                }, {}, {}
             ]
         )
         self.view = MDTrajView(
@@ -49,16 +55,17 @@ class TestMDTrajView(TestCase):
 
     def test_init(self):
         self.assertEqual(0, self.view.traj.size)
-        self.assertEqual(0, self.view.dim.size)
-        self.assertEqual(0, self.view.color.size)
+        self.assertEqual(0, self.view.dimensions.size)
+        self.assertEqual(0, self.view.colors.size)
+        self.assertEqual(0, self.view._n_timesteps)
+        self.assertEqual(0, self.view.timestep)
 
     def test_create_scene_model(self):
         self.analysis_model.selected_step_indices = [0]
         self.view.update_data_view()
 
-        model = self.view._create_scene_model()
-
-        self.assertIsInstance(model, MlabSceneModel)
         self.assertArrayEqual(self.traj, self.view.traj)
-        self.assertArrayEqual(self.dim, self.view.dim)
-        self.assertArrayEqual(self.color, self.view.color)
+        self.assertArrayEqual(self.dimensions, self.view.dimensions)
+        self.assertArrayEqual(self.colors, self.view.colors)
+        self.assertEqual(1, self.view._n_timesteps)
+        self.assertEqual(0, self.view.timestep)
