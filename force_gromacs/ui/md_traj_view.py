@@ -18,18 +18,24 @@ from force_wfmanager.ui.review.base_data_view import BaseDataView
 
 
 class MDTrajEvent(MCORuntimeEvent, UIEventMixin):
+    """Braodcasts trajectory data from an MD simulation that can be
+    stored as metadata for each MCO run
+    """
 
-    name = Str('md_traj')
-
+    #: Nested lists containing trajectory of particle coordinates
+    #: with shape (n_timestep, n_particle, 3)
     traj = List
 
+    #: Dimensions of simulation cell with shape (n_timestep, 3)
     dimensions = List
 
+    #: Vector corresponding to color values for each particle
+    #: (n_timestep, n_particle)
     colors = List
 
     def serialize(self):
         return {
-            self.name: {
+            'md_traj': {
                 'traj': self.traj,
                 'dimensions': self.dimensions,
                 'colors': self.colors,
@@ -38,6 +44,9 @@ class MDTrajEvent(MCORuntimeEvent, UIEventMixin):
 
 
 class MDTrajView(BaseDataView):
+    """Displays trajectory data from an MD simulation that has be
+    stored as metadata for each MCO run
+    """
 
     #: Short description for the UI selection (to be overwritten)
     description = "Gromacs Trajectory Viewer"
@@ -59,6 +68,8 @@ class MDTrajView(BaseDataView):
     #: Mayavi Scene model object to be displayed
     scene = Instance(MlabSceneModel)
 
+    #: Mayavi Pipeline to handle displaying timeseries of
+    #: coordinates
     plot = Instance(PipelineBase)
 
     #: Property to return the number of timesteps in the traj
@@ -85,16 +96,27 @@ class MDTrajView(BaseDataView):
             resizable=True
         )
 
+    def _scene_default(self):
+        return MlabSceneModel()
+
     def _get__n_timesteps(self):
+        """Number of timesteps that can be selected in slider"""
         if self.traj.size == 0:
             return 0
         return len(self.traj) - 1
 
-    def _scene_default(self):
-        return MlabSceneModel()
-
     @on_trait_change('timestep')
     def _update_scene_model(self, reset=False):
+        """Updates the state of the MlabSceneModel upon selection
+        of a new timestep.
+
+        Parameters
+        ----------
+        reset: bool, optional
+            Whether or not to reset the scene's variables when
+            updating - this must occur if the number of particles
+            in the trajectory may change
+        """
 
         if self.traj.size == 0:
             return
@@ -108,6 +130,8 @@ class MDTrajView(BaseDataView):
         else:
             s = None
 
+        # Create a new Mayavi scene and pipeline if not been set
+        # up yet. Else, simply update the existing objects
         if self.plot is None:
             args = (x, y, z)
             kwargs = {
@@ -135,6 +159,9 @@ class MDTrajView(BaseDataView):
                 self.plot.mlab_source.trait_set(**kwargs)
 
     def _update_scene(self):
+        """Updates the Mayavi Scene upon a change in trajectory
+        data set that is being displayed
+        """
         traj = []
         dimensions = []
         colors = []
